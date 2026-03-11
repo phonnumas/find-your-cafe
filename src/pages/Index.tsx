@@ -19,9 +19,19 @@ const Index = () => {
 
   const displayedCafes = useMemo(() => {
     if (mode === "search" && searchQuery.trim()) return searchCafes(searchQuery);
-    if (mode === "province" && selectedProvince) return getCafesByProvince(selectedProvince);
+    if (mode === "province" && selectedProvince) {
+      const provinceCafes = getCafesByProvince(selectedProvince);
+      if (provinceSearchQuery.trim()) {
+        const q = provinceSearchQuery.trim().toLowerCase();
+        return provinceCafes.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.tags.some(t => t.toLowerCase().includes(q))
+        );
+      }
+      return provinceCafes;
+    }
     return [];
-  }, [mode, searchQuery, selectedProvince]);
+  }, [mode, searchQuery, selectedProvince, provinceSearchQuery]);
 
   const totalPages = Math.ceil(displayedCafes.length / perPage);
   const pagedCafes = displayedCafes.slice((page - 1) * perPage, page * perPage);

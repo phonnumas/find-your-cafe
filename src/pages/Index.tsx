@@ -74,23 +74,51 @@ const Index = () => {
             </h1>
           </div>
 
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="ค้นหาชื่อคาเฟ่..."
-              value={searchQuery}
-              onChange={(e) => handleSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-secondary rounded-lg text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-smooth"
-            />
+          {/* Mode Tabs */}
+          <div className="flex rounded-lg bg-secondary p-1 mb-4">
+            <button
+              onClick={() => switchMode("province")}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md text-sm font-body transition-smooth ${
+                mode === "province"
+                  ? "bg-background text-foreground shadow-sm font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <List className="w-4 h-4" />
+              เลือกจังหวัด
+            </button>
+            <button
+              onClick={() => switchMode("search")}
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md text-sm font-body transition-smooth ${
+                mode === "search"
+                  ? "bg-background text-foreground shadow-sm font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Search className="w-4 h-4" />
+              ค้นหาชื่อคาเฟ่
+            </button>
           </div>
+
+          {/* Search input - only in search mode */}
+          {mode === "search" && (
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="พิมพ์ชื่อคาเฟ่... (ค้นหาทุกจังหวัด)"
+                value={searchQuery}
+                onChange={(e) => handleSearch(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 bg-secondary rounded-lg text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-smooth"
+              />
+            </div>
+          )}
         </div>
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto px-6 pb-6">
           {/* Back button */}
-          {(selectedProvince || searchQuery) && (
+          {(selectedProvince || selectedCafe) && (
             <button
               onClick={handleBack}
               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-smooth mb-4 font-body"
@@ -100,11 +128,11 @@ const Index = () => {
             </button>
           )}
 
-          {/* Province list */}
-          {!selectedProvince && !searchQuery && (
+          {/* Province list - province mode, no province selected */}
+          {mode === "province" && !selectedProvince && (
             <div className="animate-fade-in">
               <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4 font-body">
-                เลือกจังหวัด
+                เลือกจังหวัดเพื่อดูคาเฟ่ในพื้นที่
               </p>
               <div className="space-y-1">
                 {provincesWithCount.map((p) => (
@@ -118,6 +146,12 @@ const Index = () => {
                     </span>
                     <span className="text-xs text-muted-foreground font-body">
                       {p.count > 0 ? `${p.count} ร้าน` : "—"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
                     </span>
                   </button>
                 ))}

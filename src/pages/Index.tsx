@@ -64,6 +64,7 @@ const Index = () => {
   const switchMode = (m: Mode) => {
     setMode(m);
     setSearchQuery("");
+    setProvinceSearchQuery("");
     setSelectedProvince(null);
     setSelectedCafe(null);
     setPage(1);

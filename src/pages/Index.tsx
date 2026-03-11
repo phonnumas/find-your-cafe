@@ -1,11 +1,14 @@
 import { useState, useMemo } from "react";
-import { Search, MapPin, Clock, ChevronLeft, Coffee } from "lucide-react";
+import { Search, MapPin, Clock, ChevronLeft, Coffee, List } from "lucide-react";
 import { cafes, provinces, getCafesByProvince, searchCafes, type Cafe } from "@/data/cafes";
 import cafe1 from "@/assets/cafe-1.jpg";
 import cafe2 from "@/assets/cafe-2.jpg";
 import cafe3 from "@/assets/cafe-3.jpg";
 
+type Mode = "search" | "province";
+
 const Index = () => {
+  const [mode, setMode] = useState<Mode>("province");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [selectedCafe, setSelectedCafe] = useState<Cafe | null>(null);

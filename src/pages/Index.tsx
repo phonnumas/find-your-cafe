@@ -200,6 +200,11 @@ const Index = () => {
                   </div>
                 </>
               )}
+              {mode === "search" && searchQuery && (
+                <p className="text-sm text-muted-foreground mb-4 font-body">
+                  ผลการค้นหา "{searchQuery}" จากทุกจังหวัด — {displayedCafes.length} ร้าน
+                </p>
+              )}
 
               {pagedCafes.length === 0 ? (
                 <p className="text-sm text-muted-foreground font-body py-8 text-center">

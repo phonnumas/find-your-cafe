@@ -41,6 +41,7 @@ const Index = () => {
   const handleSelectProvince = (p: string) => {
     setSelectedProvince(p);
     setSelectedCafe(null);
+    setProvinceSearchQuery("");
     setPage(1);
   };
 

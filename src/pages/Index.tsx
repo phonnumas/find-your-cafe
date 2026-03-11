@@ -180,20 +180,25 @@ const Index = () => {
           {/* Café list */}
           {((mode === "province" && selectedProvince) || (mode === "search" && searchQuery.trim())) && !selectedCafe && (
             <div className="animate-slide-up">
-              {selectedProvince && (
-                <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1 font-body">
-                  คาเฟ่ใน
-                </p>
-              )}
-              {selectedProvince && (
-                <h2 className="font-heading text-2xl font-semibold text-foreground mb-5">
-                  {selectedProvince}
-                </h2>
-              )}
-              {mode === "search" && searchQuery && (
-                <p className="text-sm text-muted-foreground mb-4 font-body">
-                  ผลการค้นหา "{searchQuery}" จากทุกจังหวัด — {displayedCafes.length} ร้าน
-                </p>
+              {mode === "province" && selectedProvince && (
+                <>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1 font-body">
+                    คาเฟ่ใน
+                  </p>
+                  <h2 className="font-heading text-2xl font-semibold text-foreground mb-4">
+                    {selectedProvince}
+                  </h2>
+                  <div className="relative mb-4">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      type="text"
+                      placeholder={`ค้นหาในจังหวัด${selectedProvince}...`}
+                      value={provinceSearchQuery}
+                      onChange={(e) => { setProvinceSearchQuery(e.target.value); setPage(1); }}
+                      className="w-full pl-10 pr-4 py-2.5 bg-secondary rounded-lg text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-smooth"
+                    />
+                  </div>
+                </>
               )}
 
               {pagedCafes.length === 0 ? (

@@ -166,9 +166,9 @@ const Index = () => {
                   {selectedProvince}
                 </h2>
               )}
-              {searchQuery && (
+              {mode === "search" && searchQuery && (
                 <p className="text-sm text-muted-foreground mb-4 font-body">
-                  ผลการค้นหา "{searchQuery}" — {displayedCafes.length} ร้าน
+                  ผลการค้นหา "{searchQuery}" จากทุกจังหวัด — {displayedCafes.length} ร้าน
                 </p>
               )}
 

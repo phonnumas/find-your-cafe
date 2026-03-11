@@ -10,6 +10,7 @@ type Mode = "search" | "province";
 const Index = () => {
   const [mode, setMode] = useState<Mode>("province");
   const [searchQuery, setSearchQuery] = useState("");
+  const [provinceSearchQuery, setProvinceSearchQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [selectedCafe, setSelectedCafe] = useState<Cafe | null>(null);
   const [hoveredCafe, setHoveredCafe] = useState<Cafe | null>(null);
@@ -18,9 +19,19 @@ const Index = () => {
 
   const displayedCafes = useMemo(() => {
     if (mode === "search" && searchQuery.trim()) return searchCafes(searchQuery);
-    if (mode === "province" && selectedProvince) return getCafesByProvince(selectedProvince);
+    if (mode === "province" && selectedProvince) {
+      const provinceCafes = getCafesByProvince(selectedProvince);
+      if (provinceSearchQuery.trim()) {
+        const q = provinceSearchQuery.trim().toLowerCase();
+        return provinceCafes.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.tags.some(t => t.toLowerCase().includes(q))
+        );
+      }
+      return provinceCafes;
+    }
     return [];
-  }, [mode, searchQuery, selectedProvince]);
+  }, [mode, searchQuery, selectedProvince, provinceSearchQuery]);
 
   const totalPages = Math.ceil(displayedCafes.length / perPage);
   const pagedCafes = displayedCafes.slice((page - 1) * perPage, page * perPage);
@@ -30,6 +41,7 @@ const Index = () => {
   const handleSelectProvince = (p: string) => {
     setSelectedProvince(p);
     setSelectedCafe(null);
+    setProvinceSearchQuery("");
     setPage(1);
   };
 
@@ -38,6 +50,7 @@ const Index = () => {
       setSelectedCafe(null);
     } else {
       setSelectedProvince(null);
+      setProvinceSearchQuery("");
       setPage(1);
     }
   };
@@ -51,6 +64,7 @@ const Index = () => {
   const switchMode = (m: Mode) => {
     setMode(m);
     setSearchQuery("");
+    setProvinceSearchQuery("");
     setSelectedProvince(null);
     setSelectedCafe(null);
     setPage(1);
@@ -166,15 +180,25 @@ const Index = () => {
           {/* Café list */}
           {((mode === "province" && selectedProvince) || (mode === "search" && searchQuery.trim())) && !selectedCafe && (
             <div className="animate-slide-up">
-              {selectedProvince && (
-                <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1 font-body">
-                  คาเฟ่ใน
-                </p>
-              )}
-              {selectedProvince && (
-                <h2 className="font-heading text-2xl font-semibold text-foreground mb-5">
-                  {selectedProvince}
-                </h2>
+              {mode === "province" && selectedProvince && (
+                <>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1 font-body">
+                    คาเฟ่ใน
+                  </p>
+                  <h2 className="font-heading text-2xl font-semibold text-foreground mb-4">
+                    {selectedProvince}
+                  </h2>
+                  <div className="relative mb-4">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      type="text"
+                      placeholder={`ค้นหาในจังหวัด${selectedProvince}...`}
+                      value={provinceSearchQuery}
+                      onChange={(e) => { setProvinceSearchQuery(e.target.value); setPage(1); }}
+                      className="w-full pl-10 pr-4 py-2.5 bg-secondary rounded-lg text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-smooth"
+                    />
+                  </div>
+                </>
               )}
               {mode === "search" && searchQuery && (
                 <p className="text-sm text-muted-foreground mb-4 font-body">

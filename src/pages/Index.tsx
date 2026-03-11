@@ -10,6 +10,7 @@ type Mode = "search" | "province";
 const Index = () => {
   const [mode, setMode] = useState<Mode>("province");
   const [searchQuery, setSearchQuery] = useState("");
+  const [provinceSearchQuery, setProvinceSearchQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [selectedCafe, setSelectedCafe] = useState<Cafe | null>(null);
   const [hoveredCafe, setHoveredCafe] = useState<Cafe | null>(null);

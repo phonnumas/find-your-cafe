@@ -30,7 +30,6 @@ const Index = () => {
   const handleSelectProvince = (p: string) => {
     setSelectedProvince(p);
     setSelectedCafe(null);
-    setSearchQuery("");
     setPage(1);
   };
 
@@ -39,13 +38,19 @@ const Index = () => {
       setSelectedCafe(null);
     } else {
       setSelectedProvince(null);
-      setSearchQuery("");
       setPage(1);
     }
   };
 
   const handleSearch = (q: string) => {
     setSearchQuery(q);
+    setSelectedCafe(null);
+    setPage(1);
+  };
+
+  const switchMode = (m: Mode) => {
+    setMode(m);
+    setSearchQuery("");
     setSelectedProvince(null);
     setSelectedCafe(null);
     setPage(1);

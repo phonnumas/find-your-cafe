@@ -50,6 +50,7 @@ const Index = () => {
       setSelectedCafe(null);
     } else {
       setSelectedProvince(null);
+      setProvinceSearchQuery("");
       setPage(1);
     }
   };

@@ -153,6 +153,16 @@ const Index = () => {
             </div>
           )}
 
+          {/* Search mode empty state */}
+          {mode === "search" && !searchQuery.trim() && (
+            <div className="animate-fade-in flex flex-col items-center justify-center py-16 text-center">
+              <Search className="w-10 h-10 text-muted-foreground/40 mb-4" />
+              <p className="text-sm text-muted-foreground font-body">
+                พิมพ์ชื่อคาเฟ่เพื่อค้นหาจากทุกจังหวัด
+              </p>
+            </div>
+          )}
+
           {/* Café list */}
           {((mode === "province" && selectedProvince) || (mode === "search" && searchQuery.trim())) && !selectedCafe && (
             <div className="animate-slide-up">

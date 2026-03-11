@@ -152,15 +152,9 @@ const Index = () => {
               </div>
             </div>
           )}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Café list */}
-          {(selectedProvince || searchQuery) && !selectedCafe && (
+          {((mode === "province" && selectedProvince) || (mode === "search" && searchQuery.trim())) && !selectedCafe && (
             <div className="animate-slide-up">
               {selectedProvince && (
                 <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1 font-body">

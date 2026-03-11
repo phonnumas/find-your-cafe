@@ -17,10 +17,10 @@ const Index = () => {
   const perPage = 5;
 
   const displayedCafes = useMemo(() => {
-    if (searchQuery.trim()) return searchCafes(searchQuery);
-    if (selectedProvince) return getCafesByProvince(selectedProvince);
+    if (mode === "search" && searchQuery.trim()) return searchCafes(searchQuery);
+    if (mode === "province" && selectedProvince) return getCafesByProvince(selectedProvince);
     return [];
-  }, [searchQuery, selectedProvince]);
+  }, [mode, searchQuery, selectedProvince]);
 
   const totalPages = Math.ceil(displayedCafes.length / perPage);
   const pagedCafes = displayedCafes.slice((page - 1) * perPage, page * perPage);

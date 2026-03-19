@@ -4,6 +4,7 @@ import cafe3 from "@/assets/cafe-3.jpg";
 import cafe4 from "@/assets/cafe-4.jpg";
 import cafe5 from "@/assets/cafe-5.jpg";
 import cafe6 from "@/assets/cafe-6.jpg";
+import cafeAonang from "@/assets/cafe-aonang.jpg";
 
 export interface Cafe {
   id: string;

@@ -11,6 +11,7 @@ const Index = () => {
   const [mode, setMode] = useState<Mode>("province");
   const [searchQuery, setSearchQuery] = useState("");
   const [provinceSearchQuery, setProvinceSearchQuery] = useState("");
+  const [provinceListSearch, setProvinceListSearch] = useState("");
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [selectedCafe, setSelectedCafe] = useState<Cafe | null>(null);
   const [hoveredCafe, setHoveredCafe] = useState<Cafe | null>(null);
@@ -42,6 +43,7 @@ const Index = () => {
     setSelectedProvince(p);
     setSelectedCafe(null);
     setProvinceSearchQuery("");
+    setProvinceListSearch("");
     setPage(1);
   };
 
@@ -148,8 +150,20 @@ const Index = () => {
               <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4 font-body">
                 เลือกจังหวัดเพื่อดูคาเฟ่ในพื้นที่
               </p>
+              <div className="relative mb-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  placeholder="ค้นหาจังหวัด..."
+                  value={provinceListSearch}
+                  onChange={(e) => setProvinceListSearch(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 bg-secondary rounded-lg text-sm font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-smooth"
+                />
+              </div>
               <div className="space-y-1">
-                {provincesWithCount.map((p) => (
+                {provincesWithCount
+                  .filter((p) => p.name.includes(provinceListSearch.trim()))
+                  .map((p) => (
                   <button
                     key={p.name}
                     onClick={() => handleSelectProvince(p.name)}

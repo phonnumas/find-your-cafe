@@ -4,6 +4,7 @@ import cafe3 from "@/assets/cafe-3.jpg";
 import cafe4 from "@/assets/cafe-4.jpg";
 import cafe5 from "@/assets/cafe-5.jpg";
 import cafe6 from "@/assets/cafe-6.jpg";
+import cafeAonang from "@/assets/cafe-aonang.jpg";
 
 export interface Cafe {
   id: string;
@@ -22,7 +23,7 @@ export const cafes: Cafe[] = [
   { id: "2", name: "Leaf & Bean", province: "กรุงเทพมหานคร", description: "คาเฟ่ซ่อนตัวในซอยเล็กย่านเจริญกรุง ตกแต่งสไตล์ชิโนโปรตุกีส ผสมผสานความเก่าและใหม่อย่างลงตัว", image: cafe1, tags: ["ชิโนโปรตุกีส", "ซ่อนตัว", "เจริญกรุง"], address: "56 ซ.เจริญกรุง 44 เขตบางรัก กรุงเทพฯ", hours: "10:00 - 20:00" },
   // กระบี่
   { id: "3", name: "Krabi Coffee House", province: "กระบี่", description: "คาเฟ่วิวทะเลอันดามัน นั่งชมหน้าผาหินปูนพร้อมจิบกาแฟรสเข้ม บรรยากาศสบายสไตล์ชาวเล", image: cafe4, tags: ["ริมทะเล", "อันดามัน", "ธรรมชาติ"], address: "15 ถ.มหาราช อ.เมือง จ.กระบี่", hours: "08:00 - 19:00" },
-  { id: "4", name: "Ao Nang Brew", province: "กระบี่", description: "คาเฟ่สุดชิลใกล้หาดอ่าวนาง เสิร์ฟเครื่องดื่มเย็นและสมูทตี้ผลไม้สดจากสวนท้องถิ่น", image: cafe2, tags: ["หาดอ่าวนาง", "สมูทตี้", "ชิล"], address: "88 ถ.อ่าวนาง อ.เมือง จ.กระบี่", hours: "09:00 - 20:00" },
+  { id: "4", name: "Ao Nang Brew", province: "กระบี่", description: "คาเฟ่สุดชิลใกล้หาดอ่าวนาง เสิร์ฟเครื่องดื่มเย็นและสมูทตี้ผลไม้สดจากสวนท้องถิ่น", image: cafeAonang, tags: ["หาดอ่าวนาง", "สมูทตี้", "ชิล"], address: "88 ถ.อ่าวนาง อ.เมือง จ.กระบี่", hours: "09:00 - 20:00" },
   // กาญจนบุรี
   { id: "5", name: "ริมน้ำคาเฟ่", province: "กาญจนบุรี", description: "คาเฟ่ริมแม่น้ำแควน้อย บรรยากาศธรรมชาติสุดๆ นั่งชมสายน้ำไหลเอื่อยพร้อมจิบเครื่องดื่มเย็น", image: cafe5, tags: ["ริมน้ำ", "ธรรมชาติ", "แม่น้ำแคว"], address: "77 หมู่ 2 ต.ท่ามะขาม อ.เมือง จ.กาญจนบุรี", hours: "09:00 - 18:00" },
   { id: "6", name: "Bridge Café", province: "กาญจนบุรี", description: "คาเฟ่วิวสะพานข้ามแม่น้ำแคว บรรยากาศย้อนยุค ตกแต่งด้วยของสะสมวินเทจ เสิร์ฟเค้กโฮมเมด", image: cafe1, tags: ["สะพานข้ามแม่น้ำแคว", "วินเทจ", "เค้ก"], address: "33 ถ.แม่น้ำแคว อ.เมือง จ.กาญจนบุรี", hours: "08:00 - 17:00" },

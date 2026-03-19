@@ -43,6 +43,7 @@ const Index = () => {
     setSelectedProvince(p);
     setSelectedCafe(null);
     setProvinceSearchQuery("");
+    setProvinceListSearch("");
     setPage(1);
   };
 

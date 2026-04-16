@@ -23,6 +23,8 @@ export interface PlaceResult {
     mapsUrl?: string;
 }
 
+let googleMapsPromise: Promise<void> | null = null;
+
 // ฟังก์ชันสำหรับโหลด Script ของ Google Maps
 export const loadGoogleMapsApi = async (): Promise<void> => {
     const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -35,7 +37,11 @@ export const loadGoogleMapsApi = async (): Promise<void> => {
         return Promise.resolve();
     }
 
-    return new Promise((resolve, reject) => {
+    if (googleMapsPromise) {
+        return googleMapsPromise;
+    }
+
+    googleMapsPromise = new Promise((resolve, reject) => {
         const callbackName = `initGoogleMaps_${new Date().getTime()}`;
         (window as any)[callbackName] = () => {
             resolve();
@@ -47,9 +53,14 @@ export const loadGoogleMapsApi = async (): Promise<void> => {
         script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&v=weekly&callback=${callbackName}`;
         script.async = true;
         script.defer = true;
-        script.onerror = () => reject(new Error("Failed to load Google Maps script"));
+        script.onerror = () => {
+            googleMapsPromise = null;
+            reject(new Error("Failed to load Google Maps script"));
+        };
         document.head.appendChild(script);
     });
+
+    return googleMapsPromise;
 };
 
 export const initGooglePlaces = async () => {

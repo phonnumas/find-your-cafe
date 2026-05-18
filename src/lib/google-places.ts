@@ -100,6 +100,7 @@ export const searchPlaces = async (query: string): Promise<PlaceResult[]> => {
             } : undefined,
             rating: place.rating,
             userRatingCount: place.userRatingCount,
+<<<<<<< HEAD
             photoUrl: place.photos && place.photos.length > 0
                 ? (typeof place.photos[0].getURI === 'function' ? place.photos[0].getURI({ maxWidth: 1600, maxHeight: 1600 }) : (place.photos[0].getUrl ? place.photos[0].getUrl({ maxWidth: 1600, maxHeight: 1600 }) : undefined))
                 : undefined,
@@ -107,6 +108,15 @@ export const searchPlaces = async (query: string): Promise<PlaceResult[]> => {
                 ? place.photos.slice(0, 3).map((p: any) => {
                     return typeof p.getURI === 'function' ? p.getURI({ maxWidth: 1600, maxHeight: 1600 })
                         : (p.getUrl ? p.getUrl({ maxWidth: 1600, maxHeight: 1600 }) : undefined);
+=======
+            photoUrl: place.photos && place.photos.length > 0 
+                ? (typeof place.photos[0].getURI === 'function' ? place.photos[0].getURI({ maxWidth: 1600, maxHeight: 1600 }) : (place.photos[0].getUrl ? place.photos[0].getUrl({ maxWidth: 1600, maxHeight: 1600 }) : undefined)) 
+                : undefined,
+            images: place.photos 
+                ? place.photos.slice(0, 3).map((p: any) => {
+                    return typeof p.getURI === 'function' ? p.getURI({ maxWidth: 1600, maxHeight: 1600 }) 
+                         : (p.getUrl ? p.getUrl({ maxWidth: 1600, maxHeight: 1600 }) : undefined);
+>>>>>>> f5d8cc047f33fe8a515f4fb77d22e7efa4f9f4de
                 }).filter(Boolean)
                 : undefined,
             mapsUrl: place.googleMapsURI || (place.id ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.displayName)}&query_place_id=${place.id}` : undefined),
@@ -123,7 +133,11 @@ export const searchPlaces = async (query: string): Promise<PlaceResult[]> => {
                     const closed = place.regularOpeningHours.weekdayDescriptions
                         .filter((desc: string) => desc.toLowerCase().includes("ปิด") || desc.toLowerCase().includes("closed"))
                         .map((desc: string) => desc.split(":")[0].trim());
+<<<<<<< HEAD
 
+=======
+                    
+>>>>>>> f5d8cc047f33fe8a515f4fb77d22e7efa4f9f4de
                     if (closed.length > 0) {
                         return "หยุดวัน: " + closed.join(", ");
                     }

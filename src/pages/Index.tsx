@@ -81,8 +81,8 @@ const Index = () => {
         let optimizedQuery = finalQuery;
         // ถ้าเป็นการค้นหาชื่อคาเฟ่ เราจะให้ AI ช่วยวิเคราะห์และปรับคำค้นหาก่อน
         if (mode === "search" && searchQuery.trim()) {
-           optimizedQuery = await analyzeSearchQuery(finalQuery);
-           console.log("Smart Search Optimized Query:", optimizedQuery);
+          optimizedQuery = await analyzeSearchQuery(finalQuery);
+          console.log("Smart Search Optimized Query:", optimizedQuery);
         }
 
         const results = await searchPlaces(optimizedQuery);
@@ -667,7 +667,7 @@ const Index = () => {
           <DefaultShowcase onSelectCafe={setSelectedCafe} />
         )}
       </div>
-      
+
       {/* AI Chat Assistant */}
       <ChatAssistant />
     </div>
@@ -776,14 +776,13 @@ function CafeDetail({ cafe, light }: { cafe: Cafe; light?: boolean }) {
       {/* AI Summary Section */}
       <div className="mb-4">
         {!summary ? (
-          <button 
+          <button
             onClick={handleSummarize}
             disabled={isSummarizing}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-smooth ${
-              light 
-                ? "bg-background/20 hover:bg-background/30 text-background border border-background/30" 
+            className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-smooth ${light
+                ? "bg-background/20 hover:bg-background/30 text-background border border-background/30"
                 : "bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20"
-            }`}
+              }`}
           >
             {isSummarizing ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

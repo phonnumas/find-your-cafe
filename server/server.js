@@ -3,8 +3,10 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { Groq } from "groq-sdk";
 
-// โหลดตัวแปรจากไฟล์ .env จากโฟลเดอร์หลัก
-dotenv.config({ path: "../.env" });
+// โหลดตัวแปรจากไฟล์ .env จากโฟลเดอร์หลัก (เฉพาะตอนรันในเครื่อง)
+if (process.env.NODE_ENV !== "production") {
+  dotenv.config({ path: "../.env" });
+}
 
 const app = express();
 const port = process.env.PORT || 3001;
